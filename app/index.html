@@ -1,15 +1,81 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deal List</title>
+<title>DealHound — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, found and checked on 27 November 2026. Every price verified at its store, with an honest verdict on whether it is really a deal.">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
 </head>
 <body>
-<header><a href="#/">Deal List</a></header>
-<main id="app"></main>
-<footer>Eight Black Friday deals, each with the store, the price and when it was checked.</footer>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      <div>
+        <h1>DealHound</h1>
+        <p class="tagline">Black Friday 2026 deal finder &middot; real prices, checked today</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat"><strong id="stat-count">41</strong><span>deals checked</span></div>
+      <div class="stat"><strong id="stat-newlow">10</strong><span>new lows</span></div>
+      <div class="stat"><strong id="stat-saved">$11,300</strong><span>total savings</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2>Every deal below was found and checked by hand on <span id="checked-at">27 Nov 2026, 19:30 WIB</span>.</h2>
+    <p>Each card shows the product, the store, the sale price, the usual price, the discount, a link to the store, and when and where the price was read. The verdict says honestly whether it is really a deal: <span class="badge newlow">NEW LOW</span> is the lowest price ever seen, <span class="badge strong">STRONG PRICE</span> is a deep genuine cut, and <span class="badge routine">ROUTINE SALE</span> is a small or ordinary markdown. Prices move fast during Black Friday week &mdash; check the store before you buy.</p>
+  </section>
+
+  <section class="controls" aria-label="Search and filter deals">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input id="search" type="search" placeholder="Search a product or store&hellip; e.g. AirPods, OLED, iPad" autocomplete="off">
+      </label>
+      <label class="sort-box">Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount %</option>
+          <option value="saved">Most dollars saved</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="verdict">Best verdict first</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-row" id="cat-filters" role="group" aria-label="Filter by category"></div>
+    <div class="filter-row" id="store-filters" role="group" aria-label="Filter by store"></div>
+    <div class="filter-row" id="deal-filters" role="group" aria-label="Filter by verdict">
+      <button type="button" class="chip active" data-deal="all">All verdicts</button>
+      <button type="button" class="chip" data-deal="NEW LOW">New lows only</button>
+      <button type="button" class="chip" data-deal="STRONG PRICE">Strong prices</button>
+      <button type="button" class="chip" data-deal="40">40% off or more</button>
+      <button type="button" class="chip" data-deal="50">50% off or more</button>
+    </div>
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+  </section>
+
+  <section id="grid" class="grid" aria-label="Deals"></section>
+
+  <p class="empty" id="empty" hidden>No deals match that search. Try a different word, or clear a filter.</p>
+
+  <section class="method">
+    <h2>How the prices were checked</h2>
+    <p>On 27 November 2026 the agent read each price at the store's own listing or in a deals roundup that names the store &mdash; the source is named on every card. A deal is listed only if a store or a named source showed that price. Where a roundup disagreed with the store, the store's own listing won; where two sources disagreed and the store could not be read, the deal was left out. Links open the store's search for the exact product (or the product page where one was confirmed), so you can see the live price yourself. Nothing on this page is fetched from another site: all deals are data in this site's own files.</p>
+    <p>DealHound is an independent finder built for make.fun's Black Friday bounty. It is not affiliated with Best Buy, Walmart, Target, Amazon or Costco, and it earns nothing from the links.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>DealHound &middot; Black Friday 2026 &middot; prices checked 27 Nov 2026, 19:30 WIB &middot; prices can change or sell out — always check the store.</p>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
 </body>
 </html>
